@@ -1,3 +1,4 @@
+from backend.analytics import router as analytics_router
 from contextlib import closing
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -56,3 +57,5 @@ def health():
         "integrity": integrity,
         "total_records": total_records
     }
+
+app.include_router(analytics_router)
